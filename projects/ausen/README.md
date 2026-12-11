@@ -27,7 +27,10 @@
 
 **AUSEN** es una solución integral desarrollada para optimizar la gestión de recursos humanos en cooperativas y PyMES. El sistema digitaliza el proceso de solicitud, aprobación y seguimiento de vacaciones y licencias, reemplazando las planillas manuales por una interfaz web intuitiva, reactiva y automatizada.
 
-El objetivo principal es brindar transparencia a los empleados sobre sus días disponibles y facilitar a la administración el control del ausentismo mediante métricas en tiempo real.
+Tiene dos públicos:
+
+- **Empleados**, desde el celular: ven su saldo, piden vacaciones, licencias o permisos y siguen la respuesta.
+- **RRHH**, desde la PC: ve quién falta hoy y qué pedidos esperan respuesta, aprueba con el saldo y el sector a la vista y saca reportes.
 
 ## ✨ Características Principales
 
@@ -90,10 +93,5 @@ El objetivo principal es brindar transparencia a los empleados sobre sus días d
 
 **Emanuel Sequeira**
 * Full Stack Developer
-* [LinkedIn](https://www.linkedin.com/in/emanuel-sequeria-a8360b231?utm_source=share_via&utm_content=profile&utm_medium=member_ios)
+* [LinkedIn](https://www.linkedin.com/in/emanuel-sequeria-a8360b231)
 * [GitHub](https://github.com/Manuseq94)
-
----
-<div align="center">
-  <sub>Desarrollado con ❤️ para la gestión eficiente de equipos.</sub>
-</div>

@@ -19,7 +19,7 @@
 ## 📂 Proyectos Destacados
 
 ### 1. 🍃 AUSEN - Sistema de Gestión de Vacaciones y Licencias
-Solución integral desarrollada para optimizar la gestión de recursos humanos en cooperativas y PyMES, digitalizando solicitudes, aprobaciones y control de ausentismo mediante métricas en tiempo real.
+Solución integral desarrollada para optimizar la gestión de recursos humanos en cooperativas y PyMES, digitalizando solicitudes, aprobaciones y el control de quién falta cada día.
 * **Características Clave:** Pedidos desde el celular, bandeja de aprobaciones con saldo y sector a la vista, días corridos o hábiles según el régimen, saldos según la LCT, avisos por mail y WhatsApp, reportes en Excel y constancias en PDF.
 * **Stack:** Python 3.11, Django 5.2, PostgreSQL (Neon), HTMX, Alpine.js, Tailwind CSS, Docker Compose.
 * 👉 **[Ver documentación completa y capturas de pantalla](./projects/ausen/README.md)**
@@ -38,4 +38,4 @@ Aplicación web robusta diseñada para el control integral de inventarios, traza
 * **LinkedIn:** [Emanuel Sequeira](https://www.linkedin.com/in/emanuel-sequeria-a8360b231)
 
 ---
-Desarrollado con estándares de calidad orientados a producción por **Emanuel Sequeira**.
+Desarrollado por **Emanuel Sequeira**. Los dos sistemas están en producción y se usan todos los días.

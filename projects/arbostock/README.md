@@ -1,6 +1,15 @@
 # 🌳 ArboStock - Sistema de Gestión de Stock
 
-**ArboStock** es una aplicación web desarrollada en Python y Django diseñada para gestionar el inventario de manera eficiente, permitiendo registrar ingresos, egresos y generar documentación detallada de cada operación con una interfaz moderna y minimalista.
+---
+
+## 📋 Descripción
+
+**ArboStock** es el sistema de stock de una cooperativa proveedora de Internet. Reemplaza las planillas de los depósitos: registra lo que entra y lo que sale, lo que está en camino y lo que hay que pedir, con el remito de cada operación.
+
+Lo usan dos tipos de personas, todos los días:
+
+- **En el depósito**, desde la PC o el celular: registran ingresos y egresos escaneando el código, confirman lo que llega y piden lo que se está terminando.
+- **Quienes administran**: ven el stock de todos los depósitos, aprueban solicitudes, hacen la toma de inventario y sacan reportes de consumo y costos.
 
 ---
 
@@ -8,7 +17,6 @@
 
 Pantallas y funcionalidades del sistema en acción:
 
-<!-- capturas:inicio -->
 <div align="center">
   <img src="imagenes/login.png" alt="Ingreso" width="48%">
   <img src="imagenes/inicio.png" alt="Inicio" width="48%">
@@ -50,23 +58,24 @@ Pantallas y funcionalidades del sistema en acción:
 </div>
 
 <sub>Capturas con datos ficticios.</sub>
-<!-- capturas:fin -->
 
 ---
 
 ## 🚀 Características Principales
 
-* **Gestión de Productos:** Alta, baja y modificación de productos con ID único.
-* **Control de Movimientos:** Registro histórico y detallado de Ingresos y Egresos de stock.
-* **Stock en Tránsito (Pendientes):** Sistema de borradores para ingresos programados. Permite registrar mercadería esperada y confirmarla con un solo clic una vez recibida físicamente, actualizando el stock y generando la orden automáticamente.
-* **📄 Generación de Remitos:** Cada orden tiene su remito en PDF, con firma en pantalla y QR de verificación.
-* **Trazabilidad:** Registro automático de fecha, hora y usuario responsable de cada operación.
-* **Gestión de Proveedores:** Vinculación de ingresos con proveedores específicos.
-* **Permisos por depósito:** Cada persona tiene, en cada depósito, un perfil (consulta, operador o administrador) o permisos sueltos: ver, ingresar, egresar, cargar y confirmar pendientes, administrar.
-* **Reportes Avanzados:**
-    * 📄 Exportación a **PDF** (usando xhtml2pdf).
-    * 📊 Exportación a **Excel** (usando openpyxl).
-* **Interfaz propia:** Las pantallas de uso diario (inicio, operar, productos, stock, órdenes, pendientes, reportes) tienen un sistema de diseño propio con modo claro/oscuro, pensado tanto para la PC del depósito como para el celular. El admin de Django (Jazzmin) queda solo para configuración.
+* **🏠 Inicio con "Para hacer hoy":** envíos atrasados, recepciones por confirmar, solicitudes por aprobar y productos sin stock o bajo el mínimo, cada uno con su acción.
+* **⚡ Operar desde una sola pantalla:** egreso, ingreso, pendiente, ajuste, compra o solicitud, buscando o escaneando el código. Cada tipo tiene su color y el botón resume lo que se va a registrar antes de confirmar.
+* **🏢 Varios depósitos y empresas:** stock y mínimo por depósito, transferencias entre depósitos y empresas que no se mezclan.
+* **🚚 Pendientes y órdenes de compra:** lo que se espera (de un proveedor o de otro depósito) se confirma al llegar, también en partes.
+* **📄 Remitos:** cada orden tiene su remito en PDF, con firma en pantalla y QR de verificación.
+* **📒 Historial inmutable:** las órdenes no se editan ni se borran; se corrigen con anulaciones y ajustes, y una conciliación verifica que el saldo coincida con los movimientos.
+* **📋 Toma de inventario e importación desde Excel**, con vista previa antes de confirmar.
+* **🔐 Permisos por depósito:** cada persona tiene, en cada depósito, un perfil (consulta, operador o administrador) o permisos sueltos: ver, ingresar, egresar, cargar y confirmar pendientes, administrar.
+* **📊 Reportes y análisis:** dashboard, kardex, valorización al costo promedio, consumo por centro de costo, rotación y proyección de quiebre, en pantalla, Excel o PDF, y algunos programados por mail.
+* **➕ Más:** equipos con número de serie, solicitudes internas, códigos de barras y etiquetas, alertas de stock mínimo, API con webhooks, verificación en dos pasos y ArboBot, un asistente que responde preguntas sobre el stock.
+* **🎨 Interfaz propia:** las pantallas de uso diario tienen un sistema de diseño propio, con modo claro/oscuro y categorías con color, pensado tanto para la PC del depósito como para el celular, donde se instala como app. El admin de Django (Jazzmin) queda solo para configuración.
+
+Cada función tiene su sección más abajo.
 
 ## 🛠️ Tecnologías Utilizadas
 
@@ -204,7 +213,10 @@ Cada perfil es un punto de partida: los permisos se pueden ajustar uno por uno. 
 * **Integridad del stock:** el saldo solo cambia con movimientos, y una herramienta de conciliación verifica que coincidan.
 
 ---
-* [LinkedIn](https://www.linkedin.com/in/emanuel-sequeria-a8360b231?utm_source=share_via&utm_content=profile&utm_medium=member_ios)
+
+## 👤 Autor
+
+**Emanuel Sequeira**
+* Full Stack Developer
+* [LinkedIn](https://www.linkedin.com/in/emanuel-sequeria-a8360b231)
 * [GitHub](https://github.com/Manuseq94)
----
-Desarrollado por **Emanuel Sequeira**.
