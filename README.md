@@ -20,14 +20,14 @@
 
 ### 1. 🍃 AUSEN - Sistema de Gestión de Vacaciones y Licencias
 Solución integral desarrollada para optimizar la gestión de recursos humanos en cooperativas y PyMES, digitalizando solicitudes, aprobaciones y control de ausentismo mediante métricas en tiempo real.
-* **Características Clave:** Motor inteligente de feriados, cálculo flexible (días corridos/hábiles), algoritmo LCT de antigüedad, notificaciones por correo y reportes PDF.
-* **Stack:** Python, Django 5, PostgreSQL (Neon), Tailwind CSS, Alpine.js, Docker, Render.
+* **Características Clave:** Pedidos desde el celular, bandeja de aprobaciones con saldo y sector a la vista, días corridos o hábiles según el régimen, saldos según la LCT, avisos por mail y WhatsApp, reportes en Excel y constancias en PDF.
+* **Stack:** Python 3.11, Django 5.2, PostgreSQL (Neon), HTMX, Alpine.js, Tailwind CSS, Docker Compose.
 * 👉 **[Ver documentación completa y capturas de pantalla](./projects/ausen/README.md)**
 
 ### 2. 🌳 ArboStock - Sistema de Gestión de Stock
 Aplicación web robusta diseñada para el control integral de inventarios, trazabilidad de movimientos, gestión de stock en tránsito (pendientes) y generación automatizada de remitos digitales.
-* **Características Clave:** Control de entradas/salidas, roles y permisos granulares de staff, reportes ejecutivos en PDF y Excel, interfaz minimalista adaptada en modo claro/oscuro.
-* **Stack:** Django 5, PostgreSQL (Neon), Docker, Tailwind CSS, Jazzmin.
+* **Características Clave:** Varios depósitos y empresas, permisos por depósito, órdenes de compra, remitos con firma y QR, toma de inventario, historial inmutable, reportes en PDF y Excel, modo claro/oscuro y uso desde el celular.
+* **Stack:** Python 3.10, Django 5.2, PostgreSQL (Neon), HTMX, Alpine.js, Tailwind CSS, Docker Compose.
 * 👉 **[Ver documentación completa y capturas de pantalla](./projects/arbostock/README.md)**
 
 ---

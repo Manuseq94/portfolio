@@ -7,9 +7,10 @@
 
 ---
 
-![Python](https://img.shields.io/badge/Python-3.10-blue?style=for-the-badge&logo=python&logoColor=white)
-![Django](https://img.shields.io/badge/Django-5.0-092E20?style=for-the-badge&logo=django&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Apto-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-5.2-092E20?style=for-the-badge&logo=django&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 ![Alpine.js](https://img.shields.io/badge/Alpine.js-3.x-8BC0D0?style=for-the-badge&logo=alpine.js&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-En_Producción-success?style=for-the-badge)
@@ -30,15 +31,18 @@ El objetivo principal es brindar transparencia a los empleados sobre sus días d
 
 ## ✨ Características Principales
 
-* **📊 Dashboard Interactivo:** Visualización de métricas clave (ausentismo mensual, distribución diaria, empleados activos) para la toma de decisiones.
-* **📅 Motor Inteligente de Feriados:** Integración con API de feriados nacionales para importación automática al calendario.
-* **⚡ Cálculo Flexible de Días:** El empleado solicita únicamente el período. Al aprobar, RRHH define si corresponde descontar **"Días Corridos"** o **"Solo Días Hábiles"**, y el sistema recalcula automáticamente fines de semana y feriados según el régimen elegido.
-* **🧮 Cálculo Automático (LCT):** Algoritmo que determina los días de vacaciones correspondientes según la antigüedad del empleado (basado en la Ley de Contrato de Trabajo Argentina).
-* **👥 Gestión de Empleados:** Sistema completo de administración de perfiles (ABM) con historial laboral y datos personales.
-* **📩 Notificaciones Automáticas:** Envío de correos electrónicos a RRHH y supervisores cada vez que se genera o aprueba una solicitud.
-* **📄 Reportes PDF:** Generación instantánea de reportes de saldos y solicitudes listos para imprimir y firmar.
-* **🎨 Interfaz Moderna y Reactiva:** Diseño basado en componentes utilitarios con soporte nativo para **Modo Oscuro**, modales reactivos con Alpine.js y diseño adaptativo a dispositivos móviles.
-* **🔐 Seguridad:** Sistema de autenticación robusto con panel de configuración protegido para administradores.
+* **📱 Pedir desde el celular:** Antes de enviar, el empleado ve cuántos días descuenta y con qué saldo queda. La app se puede instalar en el teléfono y avisa en el dispositivo.
+* **📥 Bandeja de aprobaciones:** Muestra el saldo antes y después, quién más del sector falta esas fechas y si una licencia corta vacaciones en curso. Se puede aprobar de a varios.
+* **⚡ Días corridos o hábiles:** Cada empleado tiene su régimen (por ejemplo, corridos en un sector y hábiles en otro), sin contar feriados nacionales ni los propios de la empresa. RRHH puede cambiarlo al aprobar.
+* **🧮 Saldos según la LCT:** Los días de vacaciones salen de la antigüedad (Ley de Contrato de Trabajo, arts. 150 y 153), con carga anual automática desde el 1 de octubre y descuento de adelantos. Cada movimiento queda explicado por período.
+* **🗓️ Mapa, nómina y legajo:** Mapa de ausencias por sector y mes, nómina con el estado de hoy y legajo con documentos protegidos.
+* **📊 Reportes:** Filtros comunes (ausentismo, saldos, certificados pendientes, licencias médicas, entre otros) y descarga en Excel o CSV.
+* **📩 Notificaciones:** En la campana del sistema, por mail y por WhatsApp. Los envíos salen de una cola y se reintentan si fallan.
+* **📄 Constancias en PDF:** De vacaciones, licencias y permisos, listas para imprimir y firmar.
+* **🧾 Nada se borra sin rastro:** Las ausencias se anulan con motivo, los empleados se dan de baja sin perder su historial y cada cambio queda en una auditoría con el valor anterior y el nuevo.
+* **🔒 Cierre mensual y reemplazos:** Cada mes liquidado guarda una foto de sus ausencias y lo posterior queda como ajuste. RRHH puede dejar a otra persona aprobando entre dos fechas.
+* **🔐 Seguridad:** Verificación en dos pasos, bloqueo por intentos fallidos, roles (RRHH, jefes, lectura, empleados) y varias empresas en la misma instalación sin mezclar datos.
+* **🎨 Interfaz:** Modo oscuro, diseño adaptado al celular y tipografía Atkinson Hyperlegible.
 
 ---
 
@@ -73,15 +77,12 @@ El objetivo principal es brindar transparencia a los empleados sobre sus días d
 
 ## 🛠️ Stack Tecnológico
 
-* **Backend:** Python 3.10, Django Framework 5.x.
-* **Frontend:** HTML5, CSS3, **Tailwind CSS 3.x** (Compilado vía PostCSS), **Alpine.js 3.x**, JavaScript.
-* **Servidor de Producción:** Gunicorn (WSGI HTTP Server).
-* **Contenedores:** Docker (Imagen base `python:3.10-slim` optimizada con dependencias nativas para Cairo).
-* **Librerías Clave:** `holidays` (Cálculo de fechas), `xhtml2pdf` / `pycairo` (Generación de reportes PDF).
-* **Base de Datos:** PostgreSQL (Producción en Neon.tech) / SQLite (Local).
-* **Gráficos y Calendarios:** Chart.js, FullCalendar.
-* **Despliegue e Infraestructura:** Render (Web Service basado en Docker + WhiteNoise para estáticos).
-* **Control de Versiones:** Git & GitHub.
+* **Backend:** Python 3.11, Django 5.2. Las reglas de negocio viven en servicios separados de las vistas.
+* **Frontend:** Plantillas de Django, **HTMX**, **Alpine.js 3** y **Tailwind CSS 3** compilado, todo servido desde el propio servidor (sin CDNs). PWA instalable con avisos Web Push.
+* **Base de Datos:** PostgreSQL en Neon (producción) / SQLite (desarrollo).
+* **Librerías Clave:** `holidays` (feriados nacionales), `xhtml2pdf` / `pycairo` (constancias en PDF), `openpyxl` (Excel), `pywebpush` (avisos en el dispositivo).
+* **Producción:** Docker Compose en un servidor Linux (imagen `python:3.11-slim` con Cairo), Gunicorn, WhiteNoise para los estáticos, tareas diarias y backups con timers de systemd.
+* **Calidad:** Tests en GitHub Actions en cada push (PostgreSQL 18), monitoreo de errores con Sentry y chequeo de salud para monitores externos.
 
 ---
 

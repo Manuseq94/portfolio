@@ -59,29 +59,29 @@ Pantallas y funcionalidades del sistema en acción:
 * **Gestión de Productos:** Alta, baja y modificación de productos con ID único.
 * **Control de Movimientos:** Registro histórico y detallado de Ingresos y Egresos de stock.
 * **Stock en Tránsito (Pendientes):** Sistema de borradores para ingresos programados. Permite registrar mercadería esperada y confirmarla con un solo clic una vez recibida físicamente, actualizando el stock y generando la orden automáticamente.
-* **📄 Generación de Remitos:** Creación automática de comprobantes (remitos) digitales por cada movimiento de stock realizado.
+* **📄 Generación de Remitos:** Cada orden tiene su remito en PDF, con firma en pantalla y QR de verificación.
 * **Trazabilidad:** Registro automático de fecha, hora y usuario responsable de cada operación.
 * **Gestión de Proveedores:** Vinculación de ingresos con proveedores específicos.
-* **Seguridad y Permisos:** Administración granular de usuarios y grupos para controlar de forma exacta quién accede y qué puede modificar.
+* **Permisos por depósito:** Cada persona tiene, en cada depósito, un perfil (consulta, operador o administrador) o permisos sueltos: ver, ingresar, egresar, cargar y confirmar pendientes, administrar.
 * **Reportes Avanzados:**
     * 📄 Exportación a **PDF** (usando xhtml2pdf).
     * 📊 Exportación a **Excel** (usando openpyxl).
-* **Interfaz SaaS Moderna:** Panel de administración optimizado visualmente mediante la combinación de **Jazzmin y Tailwind CSS**, ofreciendo un diseño responsivo, limpio, tarjetas interactivas y soporte sincronizado para Modo Claro/Oscuro.
+* **Interfaz propia:** Las pantallas de uso diario (inicio, operar, productos, stock, órdenes, pendientes, reportes) tienen un sistema de diseño propio con modo claro/oscuro, pensado tanto para la PC del depósito como para el celular. El admin de Django (Jazzmin) queda solo para configuración.
 
 ## 🛠️ Tecnologías Utilizadas
 
-* **Lenguaje:** Python 3.10+
-* **Framework Web:** Django 5.x
-* **Base de Datos:** SQLite (Local) / **PostgreSQL Serverless vía Neon** (Producción)
-* **Infraestructura:** Docker, Render
-* **Estilos y UI:** Bootstrap / Jazzmin Theme / **Tailwind CSS (Utility-First)** / CSS Personalizado
+* **Lenguaje:** Python 3.10
+* **Framework Web:** Django 5.2. Las reglas de negocio viven en una capa de servicios que usan todas las pantallas.
+* **Base de Datos:** SQLite (local) / **PostgreSQL en Neon** (producción)
+* **Frontend:** Plantillas de Django, **HTMX 2**, **Alpine.js 3**, **Tailwind CSS 3** compilado, Chart.js y tipografía Atkinson Hyperlegible Next, todo servido desde el propio servidor (sin CDNs).
+* **Infraestructura:** Docker Compose en un servidor Linux, Gunicorn y WhiteNoise.
 * **Librerías Clave:**
-    * `django-jazzmin`: Interfaz de administración profesional.
-    * `Tailwind CSS`: Estilos modernos orientados a componentes tipo SaaS.
-    * `xhtml2pdf`: Generación de reportes y remitos en PDF.
-    * `openpyxl`: Exportación de datos a Excel.
-    * `whitenoise`: Gestión eficiente de archivos estáticos.
-    * `dj-database-url` y `gunicorn`: Conexión dinámica a BD y servidor para producción.
+    * `xhtml2pdf` y `reportlab`: remitos, reportes y etiquetas con código de barras en PDF.
+    * `openpyxl`: Reportes e importación en Excel.
+    * `cloudinary`: Fotos de productos, firmas y logos fuera del servidor.
+    * `django-jazzmin`: Admin de configuración.
+    * `sentry-sdk`: Monitoreo de errores.
+* **Calidad:** Tests en GitHub Actions en cada push (PostgreSQL 18) y verificación de que el CSS compilado esté al día.
 
 ## 💲 Costos y centros de costo
 
@@ -137,7 +137,7 @@ En **Mi empresa** (menú Administración), quien administra la empresa cambia el
 
 ## 🏢 Varias empresas
 
-Cada depósito y cada producto pertenecen a una **empresa** (Administración → Empresas y depósitos para el superadministrador; Mi empresa para quien la administra). Los datos no se mezclan: las transferencias van solo a depósitos de la misma empresa y un producto se habilita solo en depósitos de su empresa. El remito lleva el nombre (y en adelante el logo) de la empresa del depósito.
+Cada depósito y cada producto pertenecen a una **empresa** (Administración → Empresas y depósitos para el superadministrador; Mi empresa para quien la administra). Los datos no se mezclan: las transferencias van solo a depósitos de la misma empresa y un producto se habilita solo en depósitos de su empresa. El remito lleva el nombre y el logo de la empresa del depósito.
 
 Con una sola empresa, la app se ve igual que con varias, sin elementos de más.
 
@@ -174,7 +174,7 @@ Cuando un producto queda en su mínimo o por debajo, se abre una alerta; al repo
 
 Las órdenes y sus movimientos no se editan ni se borran: el stock ya cambió con ellos. Un producto con movimientos tampoco se puede borrar (se desactiva). Para corregir un error se anula la orden o se registra un ajuste.
 
-Correcciones (F3), para quien administra el depósito y el superadministrador:
+Correcciones, para quien administra el depósito y el superadministrador:
 
 * **Anular una orden** (botón en el detalle de la orden, con motivo): se registra la orden opuesta con los mismos productos. La original queda marcada como anulada. Una transferencia en camino descarta el pendiente del destino. Una transferencia ya recibida se revierte transfiriendo el material de vuelta.
 * **Ajuste de stock** (Operar → Ajuste): se escribe el stock contado de cada producto y el motivo; la diferencia se registra como un ajuste que suma y/o uno que resta.
@@ -186,17 +186,22 @@ Una herramienta de conciliación compara el stock de cada depósito con la suma 
 
 ## 👥 Gestión de Usuarios y Roles
 
-El sistema permite gestionar diferentes niveles de acceso desde el panel de administración de manera súper flexible a través del uso de **Grupos y Permisos**:
-* **Superusuario:** Tiene control total sobre la configuración, usuarios y base de datos.
-* **Staff (Equipo):** Se pueden crear usuarios y asignarlos a Grupos con permisos limitados (ej: grupo "Depósito" para solo cargar stock, o grupo "Ventas" para generar salidas), ideal para empleados o encargados, sin darles acceso a configuraciones sensibles ni a la gestión de otros usuarios.
+Los accesos se dan **por depósito**, desde *Administración → Usuarios del depósito*:
+* **Superadministrador:** ve y configura todo, incluidas las empresas y los depósitos.
+* **Administrador de depósito:** opera, corrige, aprueba solicitudes y da acceso a otras personas en su depósito.
+* **Operador:** registra ingresos, egresos y pendientes.
+* **Consulta:** ve el stock y puede pedir materiales con una solicitud interna.
+
+Cada perfil es un punto de partida: los permisos se pueden ajustar uno por uno. Un usuario solo ve los depósitos a los que tiene acceso. Los usuarios nuevos reciben una invitación por mail para crear su contraseña.
 
 ## 🐳 Arquitectura y Despliegue en Producción
 
-Este proyecto cuenta con una arquitectura moderna de microservicios, lista para ser desplegada en la nube con un flujo de integración continuo (CI/CD):
-
-* **Contenerización:** Incluye `Dockerfile` y `entrypoint.sh` para construir una imagen de Docker inmutable. Esto garantiza que la aplicación funcione exactamente igual en desarrollo y en producción sin conflictos de dependencias.
-* **Plataforma (Hosting):** Servidor web optimizado para un despliegue continuo en **Render**.
-* **Base de Datos Desacoplada:** La aplicación se conecta dinámicamente a **Neon DB (PostgreSQL Serverless)** a través de variables de entorno (`DATABASE_URL`), garantizando seguridad, persistencia absoluta de los datos y alta disponibilidad, independientemente del ciclo de vida del contenedor web.
+* **Aplicación Django única** en contenedores Docker (`Dockerfile` y `entrypoint.sh`, que migra la base, junta los estáticos y arranca Gunicorn). Un servicio `worker` opcional procesa las tareas en segundo plano, como los reportes programados que salen por mail.
+* **Servidor Linux propio** con Docker Compose, detrás de un proxy. Cada despliegue se hace después de un backup.
+* **Base de datos en Neon (PostgreSQL)**, conectada por `DATABASE_URL`. Backups todas las noches, con restauraciones de prueba.
+* **Archivos en Cloudinary** (fotos, firmas y logos), así el contenedor no guarda nada propio.
+* **Vigilancia:** un chequeo de salud, avisos por mail ante errores o si falla un backup, y el tiempo de cada pedido en el encabezado `Server-Timing`.
+* **Integridad del stock:** el saldo solo cambia con movimientos, y una herramienta de conciliación verifica que coincidan.
 
 ---
 * [LinkedIn](https://www.linkedin.com/in/emanuel-sequeria-a8360b231?utm_source=share_via&utm_content=profile&utm_medium=member_ios)
