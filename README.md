@@ -11,7 +11,7 @@
 * **Backend:** Python, Django 5.x, Gunicorn, REST APIs.
 * **Bases de Datos & ORM:** PostgreSQL (Neon Serverless), SQLite, Django ORM, migraciones avanzadas.
 * **DevOps & Despliegue:** Docker, Docker Compose, Ubuntu Server (Linux), Git & GitHub, GitHub Actions, PowerShell.
-* **Frontend & UI:** Tailwind CSS, Alpine.js, Bootstrap, Jazzmin (Admin SaaS), JavaScript, HTML5/CSS3.
+* **Frontend & UI:** Tailwind CSS, HTMX, Alpine.js, Chart.js, JavaScript, HTML5/CSS3, PWA (instalables y con avisos Web Push), Jazzmin (admin de Django).
 * **Automatización & Reportes:** Selenium (Automatización de Redes/ONUs), xhtml2pdf, openpyxl (Excel), pycairo.
 
 ---
